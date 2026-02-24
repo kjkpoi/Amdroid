@@ -28,14 +28,14 @@ public class TreasureAlert extends Activity {
 	private static final int REQUEST_CODE_ADD_TREASURE = 1;
 	
 	private OnTouchListener imageTouchListener = new OnTouchListener() {
-		
+
 		@Override
 		public boolean onTouch(View v, MotionEvent event) {
-			
+
 			float x = event.getX();
 			float y = event.getY();
-			if(x >= 60 && x <= 440) { 
-				if(y >= 465 && y <= 510) {
+			if (x >= 60 && x <= 440) {
+				if (y >= 465 && y <= 510) {
 					Intent getIntent = getIntent();
 					double latitude = getIntent.getDoubleExtra("latitude", 0.0);
 					double longitude = getIntent.getDoubleExtra("longitude", 0.0);
@@ -44,8 +44,8 @@ public class TreasureAlert extends Activity {
 					pushIntent.putExtra("latitude", latitude);
 					pushIntent.putExtra("longitude", longitude);
 					startActivityForResult(pushIntent, REQUEST_CODE_ADD_TREASURE);
-					
-				} else if(y >= 530 && y <= 585) {
+
+				} else if (y >= 530 && y <= 585) {
 					setResult(RESULT_CANCELED);
 					finish();
 				}
@@ -57,7 +57,7 @@ public class TreasureAlert extends Activity {
 	protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 		super.onActivityResult(requestCode, resultCode, data);
 
-		if(resultCode == RESULT_OK) {
+		if (resultCode == RESULT_OK) {
 			switch (requestCode) {
 			case REQUEST_CODE_ADD_TREASURE:
 				processAddTreasure(data);
@@ -74,7 +74,7 @@ public class TreasureAlert extends Activity {
 		long row_id = data.getLongExtra("treasureRowId", 0);
 		intent.putExtra("treasureRowId", row_id);
 		setResult(RESULT_OK, intent);
-		
+
 		finish();
-	}; 
+	}
 }

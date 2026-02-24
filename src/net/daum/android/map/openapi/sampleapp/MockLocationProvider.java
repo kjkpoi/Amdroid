@@ -19,12 +19,12 @@ public class MockLocationProvider {
 	}
 	
 	public void initialize(LocationListener listener) {
-	    locationManager.addTestProvider(provider, false, false,
-	            false, false, true, true, true, 0, 5);
-	    locationManager.setTestProviderEnabled(provider, true);
-	    if (listener != null) {
-	    	locationManager.requestLocationUpdates(provider, 0, 0, listener);
-	    }
+		locationManager.addTestProvider(provider, false, false,
+				false, false, true, true, true, 0, 5);
+		locationManager.setTestProviderEnabled(provider, true);
+		if (listener != null) {
+			locationManager.requestLocationUpdates(provider, 0, 0, listener);
+		}
 	}
 	
 	public void move(LatLng latlng) {

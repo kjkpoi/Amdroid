@@ -50,45 +50,43 @@ public class DaumMapSampleActivity extends Activity
 	
 	private ScenarioPlayer scenarioPlayer;
 
-    /** Called when the activity is first created. */
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        
-        //db.onUpgrade(db.getWritableDatabase(), 2, 3);
-        setTitle("[DaumMapSample]");
-        
-        LinearLayout linearLayout = new LinearLayout(this);
-        linearLayout.setLayoutParams(new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
-        linearLayout.setOrientation(LinearLayout.VERTICAL);
-        
-        MapView.setMapTilePersistentCacheEnabled(true);
-        
-        mapView = new MapView(this);
-        mapView.setCurrentLocationEventListener(this);
-        mapView.setShowCurrentLocationMarker(true);
-        mapView.setDaumMapApiKey("bdbf3c76fe7abbcfc71a58a91af2cb20b0ee2908");
-        mapView.setOpenAPIKeyAuthenticationResultListener(this);
-        mapView.setMapViewEventListener(this);
-        mapView.setPOIItemEventListener(this);
-        mapView.setMapType(MapView.MapType.Standard);
-        linearLayout.addView(mapView);
-        
-        List<Treasure> treasureList = db.getAlltreasure();
-        for(Treasure treasure : treasureList)
-        	makeMarker(treasure);
+	@Override
+	public void onCreate(Bundle savedInstanceState) {
+		super.onCreate(savedInstanceState);
 
-        setContentView(linearLayout);
-        
-        LocationManager locationManager = (LocationManager)getSystemService(Context.LOCATION_SERVICE);
-        scenarioPlayer = new ScenarioPlayer(locationManager);
-        scenarioPlayer.initialize(null);
+		setTitle("[DaumMapSample]");
 
-        scenarioPlayer.add(scenarioPlayer.new MoveLocation(new MockLocationProvider.LatLng(37.537229, 127.005515)));
-        scenarioPlayer.add(scenarioPlayer.new MoveLocation(new MockLocationProvider.LatLng(37.545024, 127.03923)));
-        scenarioPlayer.add(scenarioPlayer.new MoveLocation(new MockLocationProvider.LatLng(37.527896, 127.036245)));
-        scenarioPlayer.add(scenarioPlayer.new MoveLocation(new MockLocationProvider.LatLng(37.541889, 127.095388)));
-    }
+		LinearLayout linearLayout = new LinearLayout(this);
+		linearLayout.setLayoutParams(new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
+		linearLayout.setOrientation(LinearLayout.VERTICAL);
+
+		MapView.setMapTilePersistentCacheEnabled(true);
+
+		mapView = new MapView(this);
+		mapView.setCurrentLocationEventListener(this);
+		mapView.setShowCurrentLocationMarker(true);
+		mapView.setDaumMapApiKey("bdbf3c76fe7abbcfc71a58a91af2cb20b0ee2908");
+		mapView.setOpenAPIKeyAuthenticationResultListener(this);
+		mapView.setMapViewEventListener(this);
+		mapView.setPOIItemEventListener(this);
+		mapView.setMapType(MapView.MapType.Standard);
+		linearLayout.addView(mapView);
+
+		List<Treasure> treasureList = db.getAlltreasure();
+		for (Treasure treasure : treasureList)
+			makeMarker(treasure);
+
+		setContentView(linearLayout);
+
+		LocationManager locationManager = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
+		scenarioPlayer = new ScenarioPlayer(locationManager);
+		scenarioPlayer.initialize(null);
+
+		scenarioPlayer.add(scenarioPlayer.new MoveLocation(new MockLocationProvider.LatLng(37.537229, 127.005515)));
+		scenarioPlayer.add(scenarioPlayer.new MoveLocation(new MockLocationProvider.LatLng(37.545024, 127.03923)));
+		scenarioPlayer.add(scenarioPlayer.new MoveLocation(new MockLocationProvider.LatLng(37.527896, 127.036245)));
+		scenarioPlayer.add(scenarioPlayer.new MoveLocation(new MockLocationProvider.LatLng(37.541889, 127.095388)));
+	}
     
     @Override
 	public boolean onCreateOptionsMenu(Menu menu) {
@@ -570,18 +568,17 @@ public class DaumMapSampleActivity extends Activity
 
 	@Override
 	public void onDaumMapOpenAPIKeyAuthenticationResult(MapView mapView, int resultCode, String resultMessage) {
-		Log.i(LOG_TAG,	String.format("Open API Key Authentication Result : code=%d, message=%s", resultCode, resultMessage));	
+		Log.i(LOG_TAG, String.format("Open API Key Authentication Result : code=%d, message=%s", resultCode, resultMessage));
 	}
 	
 	/////////////////////////////////////////////////////////////////////////////////////////////////
 	// net.daum.mf.map.api.MapView.MapViewEventListener
 	
-	public void onMapViewInitialized(MapView mapView) { 
+	public void onMapViewInitialized(MapView mapView) {
 		Log.i(LOG_TAG, "MapView had loaded. Now, MapView APIs could be called safely");
-		//mapView.setCurrentLocationTrackingMode(MapView.CurrentLocationTrackingMode.TrackingModeOnWithoutHeading);
 		mapView.setMapCenterPointAndZoomLevel(MapPoint.mapPointWithGeoCoord(37.564045, 126.938110), 2, true);
 		mapView.setCurrentLocationTrackingMode(MapView.CurrentLocationTrackingMode.TrackingModeOnWithoutHeading);
-	} 
+	}
 	
 	@Override
 	public void onMapViewCenterPointMoved(MapView mapView, MapPoint mapCenterPoint) {
@@ -593,11 +590,10 @@ public class DaumMapSampleActivity extends Activity
 	protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 		super.onActivityResult(requestCode, resultCode, data);
 		long row_id;
-		if(resultCode == RESULT_OK) {
+		if (resultCode == RESULT_OK) {
 			switch (requestCode) {
 			case 1:
 				row_id = data.getLongExtra("treasureRowId", 0);
-				//Treasure Input Operation
 				Toast.makeText(getApplicationContext(), String.valueOf(row_id), Toast.LENGTH_LONG).show();
 				Treasure treasure = db.getTreasure(row_id);
 				makeMarker(treasure);
@@ -626,7 +622,7 @@ public class DaumMapSampleActivity extends Activity
 
 	@Override
 	public void onMapViewDoubleTapped(MapView mapView, MapPoint mapPoint) {
-		
+		// Not implemented
 	}
 
 	@Override
@@ -664,7 +660,7 @@ public class DaumMapSampleActivity extends Activity
 	}
 	
 	@Override
-	public void onCurrentLocationUpdateFailed(MapView mapView) {	
+	public void onCurrentLocationUpdateFailed(MapView mapView) {
 		AlertDialog.Builder alertDialog = new AlertDialog.Builder(this);
 		alertDialog.setTitle("DaumMapLibrarySample");
 		alertDialog.setMessage("Current Location Update Failed!");
@@ -709,14 +705,13 @@ public class DaumMapSampleActivity extends Activity
 	
 	@Override
 	public void onReverseGeoCoderFoundAddress(MapReverseGeoCoder rGeoCoder, String addressString) {
-		
 		String alertMessage = String.format("Center Point Address = [%s]", addressString);
 		AlertDialog.Builder alertDialog = new AlertDialog.Builder(this);
 		alertDialog.setTitle("DaumMapLibrarySample");
 		alertDialog.setMessage(alertMessage);
 		alertDialog.setPositiveButton("OK", null);
 		alertDialog.show();
-		
+
 		reverseGeoCoder = null;
 	}
 	
@@ -727,7 +722,7 @@ public class DaumMapSampleActivity extends Activity
 		alertDialog.setMessage("Reverse Geo-Coding Failed");
 		alertDialog.setPositiveButton("OK", null);
 		alertDialog.show();
-		
+
 		reverseGeoCoder = null;
 	}
 

@@ -73,25 +73,24 @@ public class BoardActivity extends Activity {
 		public View getView(int position, View convertView, ViewGroup parent) {
 			ViewHolder viewHolder;
 			
-			if(convertView == null) {
-				viewHolder = new ViewHolder();
-				
-				LayoutInflater layoutInflator = LayoutInflater.from(getContext());
-				convertView = layoutInflator.inflate(R.layout.board_item, null);
+		if (convertView == null) {
+			viewHolder = new ViewHolder();
 
-				viewHolder.tx1 = (TextView) convertView.findViewById(R.id.textName);
-				viewHolder.tx2 = (TextView) convertView.findViewById(R.id.textOwner);
-				
-				convertView.setTag(viewHolder);
-			}
-			else {
-				viewHolder = (ViewHolder) convertView.getTag();
-			}
+			LayoutInflater layoutInflator = LayoutInflater.from(getContext());
+			convertView = layoutInflator.inflate(R.layout.board_item, null);
 
-			viewHolder.tx1.setText(itemList.get(position).first);
-			viewHolder.tx2.setText(itemList.get(position).second);
-			
-			return convertView;
+			viewHolder.tx1 = (TextView) convertView.findViewById(R.id.textName);
+			viewHolder.tx2 = (TextView) convertView.findViewById(R.id.textOwner);
+
+			convertView.setTag(viewHolder);
+		} else {
+			viewHolder = (ViewHolder) convertView.getTag();
+		}
+
+		viewHolder.tx1.setText(itemList.get(position).first);
+		viewHolder.tx2.setText(itemList.get(position).second);
+
+		return convertView;
 		}
 		
 		class ViewHolder {
