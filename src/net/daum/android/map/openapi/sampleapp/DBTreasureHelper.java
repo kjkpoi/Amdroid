@@ -98,6 +98,8 @@ public class DBTreasureHelper extends SQLiteOpenHelper {
 				cursor.getString(4), cursor.getString(5),
 				cursor.getString(6), cursor.getString(7),
 				cursor.getDouble(8), cursor.getDouble(9), cursor.getBlob(10));
+		cursor.close();
+		db.close();
 		return treasure;
 	}
 
@@ -128,6 +130,8 @@ public class DBTreasureHelper extends SQLiteOpenHelper {
 				treasureList.add(treasure);
 			} while (cursor.moveToNext());
 		}
+		cursor.close();
+		db.close();
 
 		return treasureList;
 	}

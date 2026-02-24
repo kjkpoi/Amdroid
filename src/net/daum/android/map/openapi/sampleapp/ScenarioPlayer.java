@@ -40,59 +40,63 @@ public class ScenarioPlayer implements Runnable {
 	}
 
 	public void parseFromFile(AssetManager asset, String file) {
-        InputStream inputStream = null;
-        BufferedReader reader = null;
+		InputStream inputStream = null;
+		BufferedReader reader = null;
 		try {
 			inputStream = asset.open(file);
-	        reader = new BufferedReader(new InputStreamReader(inputStream));
-	        
-	        String line = null;
-	        while ((line = reader.readLine()) != null) {
-	        	if (line.contains("#"))
-	        		line = line.substring(0, line.indexOf("#"));
-	        	line = line.trim();
-	        	if (line.isEmpty())
-	        		continue;
-	        	
-	        	ParseAction(line);
-	        }
+			reader = new BufferedReader(new InputStreamReader(inputStream));
+
+			String line = null;
+			while ((line = reader.readLine()) != null) {
+				if (line.contains("#"))
+					line = line.substring(0, line.indexOf("#"));
+				line = line.trim();
+				if (line.isEmpty())
+					continue;
+
+				parseAction(line);
+			}
 		} catch (Exception e) {
 			Log.e("scenario", e.getMessage(), e);
 		} finally {
-			try { if (inputStream != null) inputStream.close(); } catch (Exception e) {}
-			try { if (reader != null) reader.close(); } catch (Exception e) {}
+			try {
+				if (inputStream != null) inputStream.close();
+			} catch (Exception e) {}
+			try {
+				if (reader != null) reader.close();
+			} catch (Exception e) {}
 		}
 	}
 	
-	private void ParseAction(String line) {
-    	Scanner scanner = new Scanner(line);
+	private void parseAction(String line) {
+		Scanner scanner = new Scanner(line);
 		try {
-	    	String actionName = scanner.next();
-	    	if (actionName.equalsIgnoreCase("mov")) add(ParseMoveLocation(scanner));
-	    	else if (actionName.equalsIgnoreCase("ctl")) add(ParseControlActivity(scanner));
-	    	else if (actionName.equalsIgnoreCase("interval")) add(ParseChangeInterval(scanner));
-	    	else if (actionName.equalsIgnoreCase("stop")) add(new Stop());
+			String actionName = scanner.next();
+			if (actionName.equalsIgnoreCase("mov")) add(parseMoveLocation(scanner));
+			else if (actionName.equalsIgnoreCase("ctl")) add(parseControlActivity(scanner));
+			else if (actionName.equalsIgnoreCase("interval")) add(parseChangeInterval(scanner));
+			else if (actionName.equalsIgnoreCase("stop")) add(new Stop());
 		} catch (Exception e) {
 			Log.e("command", e.getMessage(), e);
 		}
-    	scanner.close();
+		scanner.close();
 	}
-	
-	private Action ParseMoveLocation(Scanner scanner) {
+
+	private Action parseMoveLocation(Scanner scanner) {
 		double latitude = scanner.nextDouble();
 		double longitude = scanner.nextDouble();
 		MoveLocation action = new MoveLocation(new LatLng(latitude, longitude));
 		return action;
 	}
-	
-	private Action ParseControlActivity(Scanner scanner) throws ClassNotFoundException {
+
+	private Action parseControlActivity(Scanner scanner) throws ClassNotFoundException {
 		String className = scanner.next();
 		className = "net.daum.android.map.openapi.sampleapp." + className;
 		ControlActivity action = new ControlActivity(Class.forName(className));
 		return action;
 	}
-	
-	private Action ParseChangeInterval(Scanner scanner) {
+
+	private Action parseChangeInterval(Scanner scanner) {
 		return new ChangeInterval(scanner.nextInt());
 	}
 	
@@ -129,9 +133,9 @@ public class ScenarioPlayer implements Runnable {
 	}
 	
 	class ChangeInterval implements Action {
-		
+
 		private int newInterval;
-		
+
 		public ChangeInterval(int newInterval) {
 			super();
 			this.newInterval = newInterval;
@@ -155,9 +159,9 @@ public class ScenarioPlayer implements Runnable {
 		if (running) {
 			return;
 		}
-		
+
 		running = true;
-	    next();
+		next();
 	}
 	
 	public boolean isRunning() {
@@ -172,7 +176,7 @@ public class ScenarioPlayer implements Runnable {
 		if (!running) {
 			return;
 		}
-		
+
 		emptyHandler.postDelayed(this, intervalMillis);
 	}
 
@@ -181,11 +185,11 @@ public class ScenarioPlayer implements Runnable {
 		if (!running) {
 			return;
 		}
-		
+
 		if (++actionIndex >= actions.size()) {
 			actionIndex = 0;
 		}
-		
+
 		actions.get(actionIndex).execute();
 		next();
 	}
